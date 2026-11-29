@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Số phải thuộc · GMAT Math Trainer</title>
+<meta name="description" content="Flashcards: bình phương, lập phương, lũy thừa, giai thừa, căn hay gặp cho GMAT Quant." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --green: #58CC02; --green-dark: #58A700; --green-bg: #D7FFB8;
+    --red: #FF4B4B; --red-dark: #D33131; --red-bg: #FFE0E0;
+    --blue: #1CB0F6; --blue-dark: #0E8BBF; --blue-bg: #DDF4FF;
+    --yellow-bg: #FFF6CC;
+    --text: #4B4B4B; --text-2: #6F6F6F; --muted: #AFAFAF;
+    --surface: #FFFFFF; --page: #F7F7F7; --line: #E5E5E5;
+    --r: 16px;
+  }
+  [data-theme="dark"] {
+    --text: #F1F7FB; --text-2: #A9B7C0; --muted: #6C7D88;
+    --surface: #202F36; --page: #131F24; --line: #37464F;
+    --green-bg: #1F3A0B; --red-bg: #3D1C1C; --blue-bg: #0F2F40; --yellow-bg: #3A3210;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; font-family: Nunito, system-ui, sans-serif; background: var(--page); color: var(--text);
+         -webkit-font-smoothing: antialiased; min-height: 100dvh; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 12px 16px 32px; }
+  header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  header a { color: var(--blue-dark); font-weight: 800; text-decoration: none; font-size: 15px; }
+  header h1 { flex: 1; margin: 0; font-size: 20px; font-weight: 900; text-align: center; }
+  .icon-btn { border: 2px solid var(--line); background: var(--surface); color: var(--text); border-radius: 12px;
+              width: 40px; height: 40px; font-size: 18px; cursor: pointer; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  .tab { flex: 1; padding: 10px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface);
+         font: 800 15px Nunito, sans-serif; color: var(--text-2); cursor: pointer; }
+  .tab[aria-selected="true"] { border-color: var(--blue); color: var(--blue-dark); background: var(--blue-bg); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .chip { padding: 6px 12px; border-radius: 999px; border: 2px solid var(--line); background: var(--surface);
+          font: 700 14px Nunito, sans-serif; color: var(--text-2); cursor: pointer; }
+  .chip[aria-pressed="true"] { border-color: var(--green); background: var(--green-bg); color: var(--green-dark); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;
+         font-weight: 700; font-size: 14px; color: var(--text-2); }
+  .row label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  .bar { height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--green); border-radius: 999px;
+             transition: width .3s cubic-bezier(.16,1,.3,1); }
+  .card { background: var(--surface); border: 2px solid var(--line); border-bottom-width: 5px; border-radius: 20px;
+          min-height: 260px; padding: 20px; display: flex; flex-direction: column; align-items: center;
+          justify-content: center; text-align: center; cursor: pointer; user-select: none; }
+  .card .kind { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .card .q { font-size: 56px; font-weight: 900; margin: 12px 0 4px; line-height: 1.1; }
+  .card .a { font: 600 44px "JetBrains Mono", monospace; color: var(--green-dark); margin-top: 6px; }
+  .card .tip { margin-top: 12px; font-size: 15px; font-weight: 600; color: var(--text-2); line-height: 1.45;
+               background: var(--yellow-bg); border-radius: 12px; padding: 10px 12px; }
+  .card .hint { margin-top: 14px; font-size: 14px; color: var(--muted); font-weight: 700; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .btn { padding: 14px; border-radius: 16px; border: none; font: 900 17px Nunito, sans-serif; cursor: pointer;
+         color: #fff; text-transform: uppercase; letter-spacing: .03em; }
+  .btn:focus-visible, .chip:focus-visible, .tab:focus-visible, .card:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .btn-miss { background: var(--red); box-shadow: 0 4px 0 var(--red-dark); }
+  .btn-ok { background: var(--green); box-shadow: 0 4px 0 var(--green-dark); }
+  .btn-flip { grid-column: 1 / -1; background: var(--blue); box-shadow: 0 4px 0 var(--blue-dark); }
+  .btn:active { transform: translateY(3px); box-shadow: none; }
+  .done { text-align: center; padding: 32px 12px; }
+  .done b { font-size: 40px; display: block; }
+  .stats { text-align: center; font-size: 13px; color: var(--muted); font-weight: 700; margin-top: 12px; }
+  h2 { font-size: 17px; font-weight: 900; margin: 18px 0 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+  .cell { background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: 8px 6px; text-align: center; }
+  .cell span { display: block; font-size: 13px; color: var(--text-2); font-weight: 700; }
+  .cell b { font: 600 17px "JetBrains Mono", monospace; }
+  .cell.weak { border-color: var(--red); background: var(--red-bg); }
+  .note { font-size: 14px; color: var(--text-2); font-weight: 600; line-height: 1.5; background: var(--surface);
+          border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="./">← App</a>
+    <h1>🔢 Số phải thuộc</h1>
+    <button class="icon-btn" id="theme" aria-label="Đổi giao diện sáng/tối">🌙</button>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-view="drill">Flashcard</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="table">Bảng tra</button>
+  </div>
+
+  <section id="drill">
+    <div class="chips" id="chips"></div>
+    <div class="row">
+      <label><input type="checkbox" id="reverse" /> Đảo chiều (cho kết quả, đoán số)</label>
+      <span id="count"></span>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div id="cardBox">
+      <div class="card" id="card" tabindex="0" role="button" aria-live="polite"></div>
+      <div class="actions" id="actions"></div>
+    </div>
+    <div class="done" id="done" hidden>
+      <b>🎉</b>
+      <p style="font-weight:800;font-size:18px">Xong lượt này!</p>
+      <p id="doneTxt" style="color:var(--text-2);font-weight:600"></p>
+      <button class="btn btn-ok" id="again" style="width:100%">Ôn lại lượt mới</button>
+    </div>
+    <p class="stats">Phím tắt: Space = lật · 1 = Quên · 2 = Nhớ</p>
+  </section>
+
+  <section id="table" hidden></section>
+</div>
+
+<script>
+(() => {
+  const fmt = n => n.toLocaleString('vi-VN');
+  const fact = n => n <= 1 ? 1 : n * fact(n - 1);
+  const sqTip = n => {
+    if (n % 10 === 5) { const t = (n - 5) / 10; return `Đuôi 5: ${t}×${t + 1} = ${t * (t + 1)}, gắn thêm 25`; }
+    if (n >= 16 && n <= 24) { const d = n - 20; return `(20${d < 0 ? '−' : '+'}${Math.abs(d)})² = 400 ${d < 0 ? '−' : '+'} ${Math.abs(40 * d)} + ${d * d}`; }
+    if (n >= 11 && n <= 14) { const d = n - 10; return `(10+${d})² = 100 + ${20 * d} + ${d * d}`; }
+    return '';
+  };
+  const SUP = { 0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹' };
+  const sup = n => String(n).split('').map(c => SUP[c]).join('');
+
+  // Deck = only the range GMAT actually uses. Values computed, never typed.
+  const DECKS = [
+    { id: 'sq', name: 'Bình phương', items: Array.from({ length: 15 }, (_, i) => i + 11)
+        .map(n => ({ q: `${n}²`, a: n * n, tip: sqTip(n) })) },
+    { id: 'cube', name: 'Lập phương', items: Array.from({ length: 9 }, (_, i) => i + 2)
+        .map(n => ({ q: `${n}³`, a: n ** 3, tip: '' })) },
+    { id: 'pow', name: 'Lũy thừa', items: [
+        ...Array.from({ length: 10 }, (_, i) => ({ b: 2, e: i + 1 })),
+        ...Array.from({ length: 5 }, (_, i) => ({ b: 3, e: i + 2 })),
+        ...Array.from({ length: 3 }, (_, i) => ({ b: 5, e: i + 2 })),
+      ].map(({ b, e }) => ({ q: `${b}${sup(e)}`, a: b ** e,
+          tip: b === 2 && e === 10 ? '2¹⁰ ≈ 1.000 — mốc để ước lượng' : '' })) },
+    { id: 'fact', name: 'Giai thừa', items: Array.from({ length: 6 }, (_, i) => i + 3)
+        .map(n => ({ q: `${n}!`, a: fact(n), tip: n > 3 ? `= ${n} × ${fmt(fact(n - 1))}` : '' })) },
+    { id: 'root', name: 'Căn hay gặp', items: [
+        { q: '√2', a: '≈ 1,41', tip: 'Đường chéo hình vuông cạnh 1' },
+        { q: '√3', a: '≈ 1,73', tip: 'Tam giác đều, tam giác 30-60-90' },
+        { q: '√5', a: '≈ 2,24', tip: '' },
+        { q: '√10', a: '≈ 3,16', tip: '' },
+      ] },
+  ];
+  DECKS.forEach(d => d.items.forEach((it, i) => { it.id = `${d.id}:${i}`; it.kind = d.name; }));
+
+  const KEY = 'gmt-numbers-v1';
+  const store = JSON.parse(localStorage.getItem(KEY) || '{"sel":["sq","cube","pow","fact","root"],"score":{}}');
+  const save = () => localStorage.setItem(KEY, JSON.stringify(store));
+  const $ = id => document.getElementById(id);
+
+  let queue = [], total = 0, done = 0, flipped = false, misses = 0;
+
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const weight = it => { const s = store.score[it.id] || { ok: 0, miss: 0 }; return s.miss - s.ok; };
+
+  function start() {
+    const pool = DECKS.filter(d => store.sel.includes(d.id)).flatMap(d => d.items);
+    // weakest first, random within ties
+    queue = shuffle(pool.slice()).sort((a, b) => weight(b) - weight(a));
+    total = queue.length; done = 0; misses = 0;
+    $('cardBox').hidden = !total; $('done').hidden = true;
+    render();
+  }
+
+  function render() {
+    $('count').textContent = total ? `${done}/${total}` : 'Chọn ít nhất 1 nhóm';
+    $('bar').style.width = total ? `${done / total * 100}%` : '0';
+    if (!total) return;
+    if (!queue.length) {
+      $('cardBox').hidden = true; $('done').hidden = false;
+      $('doneTxt').textContent = misses ? `Quên ${misses} lần — các số đó sẽ lên đầu lượt sau.` : 'Không quên số nào. Giỏi!';
+      return;
+    }
+    const it = queue[0], rev = $('reverse').checked;
+    const front = rev ? (typeof it.a === 'number' ? fmt(it.a) : it.a) : it.q;
+    const back = rev ? it.q : (typeof it.a === 'number' ? fmt(it.a) : it.a);
+    $('card').innerHTML = `<div class="kind">${it.kind}</div><div class="q">${front}${rev ? '' : ' = ?'}</div>` +
+      (flipped ? `<div class="a">${back}</div>${it.tip ? `<div class="tip">💡 ${it.tip}</div>` : ''}`
+               : `<div class="hint">Nhẩm trong đầu rồi chạm để lật</div>`);
+    $('actions').innerHTML = flipped
+      ? `<button class="btn btn-miss" data-g="miss">Quên</button><button class="btn btn-ok" data-g="ok">Nhớ</button>`
+      : `<button class="btn btn-flip" data-g="flip">Lật thẻ</button>`;
+  }
+
+  function grade(g) {
+    if (g === 'flip') { flipped = true; return render(); }
+    if (!flipped) return;
+    const it = queue.shift(), s = store.score[it.id] || { ok: 0, miss: 0 };
+    s[g]++; store.score[it.id] = s; save();
+    if (g === 'miss') { misses++; queue.splice(Math.min(3, queue.length), 0, it); } // see it again soon
+    else done++;
+    flipped = false; render();
+  }
+
+  function buildChips() {
+    $('chips').innerHTML = DECKS.map(d =>
+      `<button class="chip" data-d="${d.id}" aria-pressed="${store.sel.includes(d.id)}">${d.name} · ${d.items.length}</button>`).join('');
+  }
+
+  function buildTable() {
+    const weak = it => (store.score[it.id]?.miss || 0) > (store.score[it.id]?.ok || 0);
+    const cells = items => `<div class="grid">${items.map(it =>
+      `<div class="cell${weak(it) ? ' weak' : ''}"><span>${it.q}</span><b>${typeof it.a === 'number' ? fmt(it.a) : it.a}</b></div>`).join('')}</div>`;
+    const base = { q: '', a: 0 };
+    const sq110 = Array.from({ length: 10 }, (_, i) => ({ ...base, id: '', q: `${i + 1}²`, a: (i + 1) ** 2 }));
+    $('table').innerHTML =
+      `<p class="note">Ô viền đỏ = số bạn hay quên khi lật thẻ. Mức cần thuộc cho GMAT: bình phương đến 25², lập phương đến 10³, 2 mũ 10, 3 mũ 6, 5 mũ 4, giai thừa đến 7! (8! để biết).</p>` +
+      `<h2>Bình phương 1–10</h2>${cells(sq110)}` +
+      DECKS.map(d => `<h2>${d.name}${d.id === 'sq' ? ' 11–25' : ''}</h2>${cells(d.items)}`).join('') +
+      `<h2>Mẹo khi quên</h2><p class="note">• Số gần 20: 400 + 40 × phần lệch + phần lệch². Ví dụ 17² = 400 − 120 + 9 = 289.<br>` +
+      `• Số đuôi 5: hàng chục × (hàng chục + 1), gắn thêm 25. Ví dụ 35²: 3 × 4 = 12 → 1.225.<br>` +
+      `• Giai thừa: nhân dần từ số trước. 7! = 7 × 720 = 5.040.<br>` +
+      `• Chia giai thừa: rút gọn, đừng tính hết. 10!/8! = 10 × 9 = 90.</p>`;
+  }
+
+  $('chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    const id = b.dataset.d;
+    store.sel = store.sel.includes(id) ? store.sel.filter(x => x !== id) : [...store.sel, id];
+    save(); buildChips(); flipped = false; start();
+  });
+  $('actions').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) grade(b.dataset.g); });
+  $('card').addEventListener('click', () => { if (!flipped) grade('flip'); });
+  $('reverse').addEventListener('change', () => { flipped = false; render(); });
+  $('again').addEventListener('click', start);
+  document.addEventListener('keydown', e => {
+    if (!$('table').hidden) return;
+    if (e.key === ' ') { e.preventDefault(); grade(flipped ? 'ok' : 'flip'); }
+    else if (e.key === '1') grade('miss');
+    else if (e.key === '2') grade('ok');
+  });
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
+    $('drill').hidden = t.dataset.view !== 'drill'; $('table').hidden = t.dataset.view !== 'table';
+    if (t.dataset.view === 'table') buildTable();
+  }));
+  const applyTheme = th => { document.documentElement.dataset.theme = th; $('theme').textContent = th === 'dark' ? '☀️' : '🌙'; };
+  applyTheme(localStorage.getItem('gmt-numbers-theme') || 'light');
+  $('theme').addEventListener('click', () => {
+    const th = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('gmt-numbers-theme', th); applyTheme(th);
+  });
+
+  buildChips(); start();
+})();
+</script>
+</body>
+</html>
